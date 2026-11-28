@@ -517,7 +517,7 @@ const FAQS_DATA = [
 ];
 
 const STORAGE_KEY = "lifelink_platform_state_v2"; // legacy key — still cleared on logout
-const TOKEN_KEY = "lifelink_jwt_token";
+const TOKEN_KEY = "ll_auth_token";
 
 async function apiFetch(path, options = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
