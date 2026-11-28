@@ -44,7 +44,15 @@ window.LifeLinkDashboardPages = (() => {
       showToast("7-Day freshness timestamp refreshed!");
     };
 
-    const readinessPct = Math.min(100, Math.round((user.recoveryDaysDone / 56) * 100));
+    const recoveryDays = Number(user?.recoveryDaysDone);
+
+    const safeRecoveryDays = Number.isFinite(recoveryDays)? Math.max(0, recoveryDays): 0;
+
+    const readinessPct = Math.min(100,Math.round((safeRecoveryDays / 56) * 100));
+
+    const readinessCircumference = 2 * Math.PI * 48;
+
+    const readinessDashOffset = readinessCircumference * (1 - readinessPct / 100);
 
     return (
       <div className={`${WRAP} py-8 flex flex-col gap-6`}>
@@ -307,7 +315,14 @@ window.LifeLinkDashboardPages = (() => {
               <div className="w-full text-left font-bold text-text">〰 Donation Readiness</div>
               <div className="relative w-32 h-32">
                 <svg viewBox="0 0 120 120" className="-rotate-90 w-full h-full">
-                  <circle cx="60" cy="60" r="48" fill="none" stroke="#4d2b32" strokeWidth="10" />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="48"
+                    fill="none"
+                    stroke="#4d2b32"
+                    strokeWidth="10"
+                  />
                   <circle
                     cx="60"
                     cy="60"
@@ -316,8 +331,8 @@ window.LifeLinkDashboardPages = (() => {
                     stroke="#deab90"
                     strokeWidth="10"
                     strokeLinecap="round"
-                    strokeDasharray="301.59"
-                    strokeDashoffset={301.59 * (1 - readinessPct / 100)}
+                    strokeDasharray={readinessCircumference}
+                    strokeDashoffset={readinessDashOffset}
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
